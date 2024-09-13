@@ -3,25 +3,26 @@
  */
 package QKART_SANITY_LOGIN.Module1;
 
-import java.io.File;
+//import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
+//import java.util.Arrays;
+//import java.util.List;
+//import java.util.Set;
+//import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeUnit;
-
-import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.RandomStringUtils;
+/*import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WebElement;*/
 import org.openqa.selenium.remote.BrowserType;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+//import org.openqa.selenium.support.ui.ExpectedConditions;
+//import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class QkartSanity {
 
@@ -50,11 +51,14 @@ public class QkartSanity {
     public static Boolean TestCase01(RemoteWebDriver driver) throws InterruptedException {
         Boolean status;
         logStatus("Start TestCase", "Test Case 1: Verify User Registration", "DONE");
-
+        String ranString = RandomStringUtils.random(5, true, false);
+        System.out.println("Random String " +ranString);
         // Visit the Registration page and register a new user
         Register registration = new Register(driver);
         registration.navigateToRegisterPage();
-        status = registration.registerUser("testUser", "abc@123", true);
+        status = registration.registerUser(ranString, "abc@123", true);
+        System.out.println("TestCase01 Status value : " +status);
+        Thread.sleep(3000);
         if (!status) {
             logStatus("TestCase 1", "Test Case Pass. User Registration Pass", "FAIL");
             logStatus("End TestCase", "Test Case 1: Verify user Registration : ", status ? "PASS" : "FAIL");
@@ -67,11 +71,12 @@ public class QkartSanity {
 
         // Save the last generated username
         lastGeneratedUserName = registration.lastGeneratedUsername;
-
+        System.out.println("lastGeneratedUserName in testcase01 >>>>>> "+lastGeneratedUserName);
         // Visit the login page and login with the previuosly registered user
         Login login = new Login(driver);
         login.navigateToLoginPage();
         status = login.PerformLogin(lastGeneratedUserName, "abc@123");
+        System.out.println("Perform Login Status >>>>> : "+status);
         logStatus("Test Step", "User Perform Login: ", status ? "PASS" : "FAIL");
         if (!status) {
             logStatus("End TestCase", "Test Case 1: Verify user Registration : ", status ? "PASS" : "FAIL");
@@ -81,6 +86,7 @@ public class QkartSanity {
         // Visit the home page and log out the logged in user
         Home home = new Home(driver);
         status = home.PerformLogout();
+        System.out.println("Perform logout : >> "+status);
         logStatus("End TestCase", "Test Case 1: Verify user Registration : ", status ? "PASS" : "FAIL");
 
         return status;
@@ -92,11 +98,13 @@ public class QkartSanity {
     public static Boolean TestCase02(RemoteWebDriver driver) throws InterruptedException {
         Boolean status;
         logStatus("Start Testcase", "Test Case 2: Verify User Registration with an existing username ", "DONE");
-
+        
         // Visit the Registration page and register a new user
         Register registration = new Register(driver);
         registration.navigateToRegisterPage();
-        status = registration.registerUser("testUser", "abc@123", true);
+        String ranString = RandomStringUtils.random(5, true, false);
+        System.out.println("Random String in testcase02 ...." +ranString);
+        status = registration.registerUser(ranString,"abc@123", true);
         logStatus("Test Step", "User Registration : ", status ? "PASS" : "FAIL");
         if (!status) {
             logStatus("End TestCase", "Test Case 2: Verify user Registration : ", status ? "PASS" : "FAIL");
@@ -106,12 +114,12 @@ public class QkartSanity {
 
         // Save the last generated username
         lastGeneratedUserName = registration.lastGeneratedUsername;
-
+        System.out.println("lastGeneratedUserName > > >" +lastGeneratedUserName);
         // Visit the Registration page and try to register using the previously
         // registered user's credentials
         registration.navigateToRegisterPage();
         status = registration.registerUser(lastGeneratedUserName, "abc@123", false);
-
+        System.out.println("TestCase 02 status 2nd registration > "+status);
         // If status is true, then registration succeeded, else registration has
         // failed. In this case registration failure means Success
         logStatus("End TestCase", "Test Case 2: Verify user Registration : ", status ? "FAIL" : "PASS");
@@ -122,6 +130,7 @@ public class QkartSanity {
         int totalTests = 0;
         int passedTests = 0;
         Boolean status;
+        RemoteWebDriver driver = QkartSanity.createDriver();
         // Maximize and Implicit Wait for things to initailize
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
