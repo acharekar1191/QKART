@@ -9,6 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class Login {
     RemoteWebDriver driver;
@@ -47,7 +48,12 @@ public class Login {
         login_button.click();
 
         // Wait for Login action to complete
-        Thread.sleep(5000);
+        //Thread.sleep(5000);
+        FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver)
+                .withTimeout((Duration.ofSeconds(30)))
+                .pollingEvery(Duration.ofMillis(250))
+                .ignoring(NoSuchElementException.class);
+        wait.until(ExpectedConditions.invisibilityOf(login_button));
 
         return this.VerifyUserLoggedIn(Username);
     }

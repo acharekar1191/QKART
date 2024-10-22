@@ -52,7 +52,14 @@ public class Home {
             WebElement searchBox = driver.findElement(By.xpath("(//input[@name='search'])[1]"));
             searchBox.clear();
             searchBox.sendKeys(product);
-            Thread.sleep(5000);
+            //Thread.sleep(5000);
+            WebDriverWait wait = new WebDriverWait(driver, 5);
+            wait.until(ExpectedConditions.or(
+                    ExpectedConditions.presenceOfElementLocated(
+                            By.xpath("//h4[normalize-space()='No products found']")),                           
+                    ExpectedConditions.presenceOfElementLocated(By.xpath(
+                            "//div[@class='MuiCardContent-root css-1qw96cp']"))));
+                            
             return true;
         } catch (Exception e) {
             System.out.println("Error while searching for a product: " + e.getMessage());
@@ -116,7 +123,7 @@ public class Home {
             for(WebElement ele : searchResults){
                 WebElement addToCartBtn = driver.findElement(By.xpath("//p[@class='MuiTypography-root MuiTypography-body1 css-yg30e6' and text()='"+productName+"']//following::div[1]/button[text()='Add to cart']"));    
                 addToCartBtn.click();    
-                Thread.sleep(3000);        
+                Thread.sleep(5000);        
                 return true;
             }
             System.out.println("Unable to find the given product");
@@ -163,17 +170,19 @@ public class Home {
             int actualQty = Integer.parseInt(eleQuantity.getText());
             WebElement addQtyBtn = driver.findElement(By.xpath("(//div[@class='MuiBox-root css-1gjj37g']//div[text()='"+productName+"']//following::div[2]/button)[2]"));
             WebElement removeQtyBtn = driver.findElement(By.xpath("(//div[@class='MuiBox-root css-1gjj37g']//div[text()='"+productName+"']//following::div[2]/button)[1]"));
-            
+            WebDriverWait wait = new WebDriverWait(driver, 20);
             if(actualQty < quantity){
                 while(actualQty<quantity){
                     addQtyBtn.click();
-                    Thread.sleep(5000);
+                    //Thread.sleep(5000);
+                    wait.until(ExpectedConditions.textToBePresentInElement(eleQuantity, String.valueOf(actualQty+1)));
                     actualQty = Integer.parseInt(eleQuantity.getText());
                 }
             }else{
                 while(actualQty>quantity){
                     removeQtyBtn.click();
-                    Thread.sleep(5000);
+                    //Thread.sleep(5000);
+                    wait.until(ExpectedConditions.textToBePresentInElement(eleQuantity, String.valueOf(actualQty-1)));
                     actualQty = Integer.parseInt(eleQuantity.getText());
                 }
             }

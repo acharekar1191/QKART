@@ -39,7 +39,9 @@ public class Checkout {
             textArea.sendKeys(addresString);
             WebElement addBtn = driver.findElement(By.xpath("//button[normalize-space()='Add']"));
             addBtn.click();
-            Thread.sleep(5000);
+            //Thread.sleep(5000);
+            WebDriverWait wait = new WebDriverWait(driver, 10);
+            wait.until(ExpectedConditions.textToBePresentInElementLocated(By.xpath("//p[text()='"+addresString+"']"), addresString));
             return true;
         } catch (Exception e) {
             System.out.println("Exception occurred while entering address: " + e.getMessage());
@@ -83,7 +85,6 @@ public class Checkout {
             WebElement placeOrderBtn = driver.findElement(By.xpath("//button[text()='PLACE ORDER']"));
             placeOrderBtn.click();
             return true;
-
         } catch (Exception e) {
             System.out.println("Exception while clicking on PLACE ORDER: " + e.getMessage());
             return false;

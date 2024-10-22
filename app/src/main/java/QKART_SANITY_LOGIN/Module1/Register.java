@@ -37,7 +37,7 @@ public class Register {
             // Concatenate the timestamp to string to form unique timestamp
             test_data_username = Username + "_" + String.valueOf(timestamp.getTime());
         else
-            test_data_username = Username;
+        test_data_username = Username;
 
         // Type the generated username in the username field
         username_txt_box.sendKeys(test_data_username);
@@ -62,13 +62,18 @@ public class Register {
         // Click the register now button
         register_now_button.click();
         // Wait for registration to complete
-        Thread.sleep(4000);
-
-
-        this.lastGeneratedUsername = test_data_username;
-        Thread.sleep(2000);
-        return this.driver.getCurrentUrl().endsWith("/login");
-
-    }
+        //Thread.sleep(5000);
+        WebDriverWait wait = new WebDriverWait(driver, 10);
        
+        // SLEEP_STMT_06: Wait for new user to get created in the backend
+        if(makeUsernameDynamic){
+            wait.until(ExpectedConditions.urlToBe("https://crio-qkart-frontend-qa.vercel.app/login"));
+        }else{
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@role='alert']")));
+        }
+        this.lastGeneratedUsername = test_data_username;
+
+        return this.driver.getCurrentUrl().endsWith("/login");
+    }
 }
+
